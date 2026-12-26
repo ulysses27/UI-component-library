@@ -18,6 +18,7 @@
 | 剩余热量圆环（Hero 指标） | `components/calorie-ring.md` | 单个核心指标做视觉主角 |
 | 肌肉恢复曲线 | `components/recovery-curve.md` | 训练后酸痛/恢复状态可视化 |
 | 卡片交错入场 + 数字滚动 | `components/motion-basics.md` | 所有空间的通用动效基线 |
+| [IdeaDrop 组件与动效设计台](components/ideadrop/README.md) | [26 组参数索引](components/ideadrop/catalog.json) | 侧栏、抽屉、页面、弹窗、拖拽、状态反馈与三维记忆场景 |
 | 第三方组件库索引 | `components/third-party.md` | oil-ui / liquid-glass / kubai-icons / LiquidUI / IronM / Bodylang |
 
 ## 审美方向（一句话）

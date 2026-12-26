@@ -1,0 +1,110 @@
+{
+  "id": "M10",
+  "name": "模块拿起与跟随",
+  "group": "拖拽",
+  "trigger": "长按卡片并移动",
+  "engine": "useSpring＋Framer Motion",
+  "summary": "跟随刚度520/阻尼42/质量0.7；抬高scale1.02",
+  "usage": "AI控制台模块",
+  "files": [
+    "src/layout/GridCanvas.tsx"
+  ],
+  "editable": true,
+  "limits": "隔离卡片真实指针跟随与弹簧；不含生产网格碰撞检测。时间预览使用固定120px目标。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M10",
+    "family": "follow",
+    "name": "卡片拿起与跟随",
+    "trigger": "拖动卡片",
+    "fields": [
+      {
+        "key": "stiffness",
+        "label": "跟随弹性力度",
+        "initial": 520,
+        "min": 40,
+        "max": 700,
+        "unit": "刚度",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "damping",
+        "label": "回弹抑制",
+        "initial": 42,
+        "min": 4,
+        "max": 70,
+        "unit": "阻尼",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "mass",
+        "label": "跟随惯性",
+        "initial": 0.7,
+        "min": 0.1,
+        "max": 5,
+        "unit": "质量",
+        "advanced": true,
+        "step": 0.1,
+        "type": "number"
+      },
+      {
+        "key": "liftScale",
+        "label": "拿起放大",
+        "initial": 1.02,
+        "min": 1,
+        "max": 1.12,
+        "unit": "倍",
+        "advanced": false,
+        "step": 0.005,
+        "type": "number"
+      }
+    ],
+    "limit": "隔离卡片真实指针跟随与弹簧；不含生产网格碰撞检测。时间预览使用固定120px目标。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M10",
+        "values": {
+          "stiffness": 520,
+          "damping": 42,
+          "mass": 0.7,
+          "liftScale": 1.02
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M10",
+        "values": {
+          "stiffness": 600,
+          "damping": 48,
+          "mass": 0.7,
+          "liftScale": 1.02
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M10",
+        "values": {
+          "stiffness": 420,
+          "damping": 36,
+          "mass": 0.7,
+          "liftScale": 1.02
+        }
+      }
+    }
+  ]
+}

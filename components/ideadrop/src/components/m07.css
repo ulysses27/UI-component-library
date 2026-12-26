@@ -1,0 +1,15 @@
+.overlay.m07-overlay{background:transparent;backdrop-filter:none;isolation:isolate}
+.m07-scrim{position:absolute;inset:0;background:#17191e;backdrop-filter:blur(5px);pointer-events:none;z-index:-1}
+.m07-panel{will-change:transform,opacity;transform-origin:center center}
+.m07-close{display:contents}.m07-group{will-change:transform,opacity}.m07-group>div{min-width:0}
+.m07-preview{position:relative;isolation:isolate;height:420px;overflow:hidden;border:1px solid #dce1e9;border-radius:16px;background:#f5f6f8}
+.m07-preview .m07-preview-overlay{position:absolute;inset:0;padding:18px;z-index:2}
+.m07-preview .m07-panel{width:100%;min-height:0;max-height:360px;padding:25px;border-radius:20px;background:white;color:#20232a;overflow:auto;box-shadow:0 14px 42px #0002}
+.m07-preview .m07-panel h1{font-size:22px;margin:8px 0 16px}.m07-preview .m07-panel button{font-size:12px}
+.m07-preview .close{position:absolute;right:10px;top:8px}.m07-preview .detail-actions{margin-top:20px;padding-top:15px}
+.m07-proxy-line{height:13px;background:#d1d9e5;border-radius:7px;margin:13px 0;width:85%}
+.m07-stage-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.m07-stage-actions button{min-height:36px}
+.m07-settings fieldset{border:1px solid #dce1e9;border-radius:12px;padding:14px;margin:12px 0}.m07-settings legend{padding:0 6px;font-weight:600}
+.m07-settings input[type=range]{width:100%;accent-color:#3975db}.m07-settings output{font-variant-numeric:tabular-nums}
+
+.m07-close .close{z-index:2}

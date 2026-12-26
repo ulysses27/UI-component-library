@@ -1,0 +1,68 @@
+{
+  "id": "M11",
+  "name": "模块让位重排",
+  "group": "拖拽",
+  "trigger": "卡片经过/重排",
+  "engine": "Framer Motion layout position",
+  "summary": "shift320ms；实测网格位置",
+  "usage": "AI控制台模块",
+  "files": [
+    "src/layout/GridCanvas.tsx"
+  ],
+  "editable": true,
+  "limits": "复用packLayout计算隔离网格的位置；不修改生产布局或触发真实业务。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M11",
+    "family": "grid",
+    "name": "网格让位",
+    "trigger": "移动第一张卡片",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 320,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "复用packLayout计算隔离网格的位置；不修改生产布局或触发真实业务。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M11",
+        "values": {
+          "durationMs": 320
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M11",
+        "values": {
+          "durationMs": 256
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M11",
+        "values": {
+          "durationMs": 384
+        }
+      }
+    }
+  ]
+}

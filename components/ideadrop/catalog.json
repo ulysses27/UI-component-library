@@ -1,0 +1,455 @@
+[
+  {
+    "id": "M01",
+    "name": "侧栏选中块滑动",
+    "group": "侧边栏",
+    "trigger": "选择导航",
+    "engine": "Framer Motion layoutId",
+    "summary": "470ms，无回弹，沿用共享布局选中块",
+    "usage": "所有导航",
+    "files": [
+      "src/sidebar/SidebarItem.tsx",
+      "src/motion/SidebarSelection.tsx",
+      "src/motion-lab/Preview.tsx",
+      "src/motion/m01Production.ts"
+    ],
+    "editable": true,
+    "limits": "固定几何与0→1000投影观察器，不覆盖生产布局测量、交叉淡化或速度继承。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "正式参数见 production",
+    "parameters": "parameters/M01.json"
+  },
+  {
+    "id": "M02",
+    "name": "侧栏展开与收起",
+    "group": "侧边栏",
+    "trigger": "折叠/展开",
+    "engine": "Framer Motion width/layout",
+    "summary": "552ms，64↔240px；顶部导航仍为460ms",
+    "usage": "桌面侧栏",
+    "files": [
+      "src/sidebar/Sidebar.tsx",
+      "src/motion/m02Production.ts"
+    ],
+    "editable": true,
+    "limits": "真实width采样的隔离侧栏；不驱动生产Sidebar、标签或焦点。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "正式参数见 production",
+    "parameters": "parameters/M02.json"
+  },
+  {
+    "id": "M03",
+    "name": "侧栏标签与提示",
+    "group": "侧边栏",
+    "trigger": "折叠/展开/悬停/焦点",
+    "engine": "Framer Motion＋Tooltip事件",
+    "summary": "标签X -8↔0；480ms；展开延迟80ms；Tooltip260ms后出现",
+    "usage": "桌面导航项",
+    "files": [
+      "src/sidebar/SidebarItem.tsx",
+      "src/motion-lab/Motion2DPreview.tsx",
+      "src/motion/m03Production.ts"
+    ],
+    "editable": true,
+    "limits": "编辑器只保存标签参数；Tooltip仍是原生产行为，候选提示外壳的退出设置不属于标签合同。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "正式参数见 production",
+    "parameters": "parameters/M03.json"
+  },
+  {
+    "id": "M04",
+    "name": "手机导航抽屉",
+    "group": "抽屉",
+    "trigger": "手机导航打开/关闭",
+    "engine": "生产Framer Motion；候选JS采样",
+    "summary": "生产500ms左侧；右侧候选B主体260/200ms，遮罩180/220ms",
+    "usage": "手机导航",
+    "files": [
+      "src/sidebar/Sidebar.tsx",
+      "src/motion-lab/M04Preview.tsx"
+    ],
+    "editable": true,
+    "limits": "用户选择B迅捷响应；保留R1。右侧外壳与高度为模拟；生产仍是原左侧抽屉。",
+    "device": "用户实际设备复测",
+    "scope": "生产左侧，右侧仅候选",
+    "parameters": "parameters/M04.json"
+  },
+  {
+    "id": "M05",
+    "name": "顶部空间选中滑块",
+    "group": "导航",
+    "trigger": "切换个人/AI空间",
+    "engine": "CSS transform",
+    "summary": "480ms；translateX百分比依赖容器，不猜测像素",
+    "usage": "顶部空间切换",
+    "files": [
+      "src/components/SpaceNavigation.tsx"
+    ],
+    "editable": true,
+    "limits": "百分比相对选中块自身宽度；保持两段等宽，不转换成固定像素。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M05.json"
+  },
+  {
+    "id": "M06",
+    "name": "页面进入与退出",
+    "group": "页面过渡",
+    "trigger": "页面导航",
+    "engine": "共享G2D采样＋PageSurface",
+    "summary": "340ms；Y10→0；透明0→1；无回弹",
+    "usage": "所有业务页面",
+    "files": [
+      "src/motion/usePageMotion.ts",
+      "src/motion-lab/Motion2DPreview.tsx",
+      "src/motion/m06Production.ts"
+    ],
+    "editable": true,
+    "limits": "真实层复用PageSurface与隔离内容；完整业务页面、路由中断仍需生产验证。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "正式参数见 production",
+    "parameters": "parameters/M06.json"
+  },
+  {
+    "id": "M07",
+    "name": "详情弹窗进入与关闭",
+    "group": "弹窗",
+    "trigger": "打开/关闭详情",
+    "engine": "M07组合采样＋DialogSurface",
+    "summary": "R2主体440/260ms；遮罩300/280ms；四组内容260ms/延迟60/间隔22",
+    "usage": "普通详情",
+    "files": [
+      "src/components/M07Surface.tsx",
+      "src/motion-lab/M07Preview.tsx",
+      "src/motion/m07Production.ts"
+    ],
+    "editable": true,
+    "limits": "真实层复用DialogSurface；不新增生产拖拽、尺寸交互，完整焦点与业务需生产验证。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "正式参数见 production",
+    "parameters": "parameters/M07.json"
+  },
+  {
+    "id": "M08",
+    "name": "添加按钮形变为面板",
+    "group": "按钮形变",
+    "trigger": "添加类按钮打开/关闭",
+    "engine": "Framer Motion几何形变",
+    "summary": "540ms；按钮实测矩形→面板；圆角24；内容280/140ms",
+    "usage": "添加表单",
+    "files": [
+      "src/components/DialogSurface.tsx"
+    ],
+    "editable": true,
+    "limits": "预览根据真实按钮与预览面板实测矩形插值；不操作生产DialogSurface、焦点或原表单。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M08.json"
+  },
+  {
+    "id": "M09",
+    "name": "保存加载与成功反馈",
+    "group": "点击反馈",
+    "trigger": "保存开始/结束",
+    "engine": "CSS尺寸＋旋转＋SVG描边",
+    "summary": "宽150→44px；save420ms；旋转900ms循环；描边30→0",
+    "usage": "保存按钮",
+    "files": [
+      "src/style.css"
+    ],
+    "editable": true,
+    "limits": "等待为隔离模拟，不执行保存业务；播放到完成，加载阶段保留独立循环。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M09.json"
+  },
+  {
+    "id": "M10",
+    "name": "模块拿起与跟随",
+    "group": "拖拽",
+    "trigger": "长按卡片并移动",
+    "engine": "useSpring＋Framer Motion",
+    "summary": "跟随刚度520/阻尼42/质量0.7；抬高scale1.02",
+    "usage": "AI控制台模块",
+    "files": [
+      "src/layout/GridCanvas.tsx"
+    ],
+    "editable": true,
+    "limits": "隔离卡片真实指针跟随与弹簧；不含生产网格碰撞检测。时间预览使用固定120px目标。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M10.json"
+  },
+  {
+    "id": "M11",
+    "name": "模块让位重排",
+    "group": "拖拽",
+    "trigger": "卡片经过/重排",
+    "engine": "Framer Motion layout position",
+    "summary": "shift320ms；实测网格位置",
+    "usage": "AI控制台模块",
+    "files": [
+      "src/layout/GridCanvas.tsx"
+    ],
+    "editable": true,
+    "limits": "复用packLayout计算隔离网格的位置；不修改生产布局或触发真实业务。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M11.json"
+  },
+  {
+    "id": "M12",
+    "name": "模块占位与淡化",
+    "group": "拖拽",
+    "trigger": "开始拖动/目标经过",
+    "engine": "Framer Motion opacity",
+    "summary": "其他0.55；目标0.25；占位0.6；ghost240ms",
+    "usage": "模块网格",
+    "files": [
+      "src/layout/GridCanvas.tsx"
+    ],
+    "editable": true,
+    "limits": "分别显示卡片、接收目标与占位；接收状态由隔离交互决定。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M12.json"
+  },
+  {
+    "id": "M13",
+    "name": "落位与无效归位",
+    "group": "拖拽",
+    "trigger": "松手/无效落点",
+    "engine": "JS归位＋Framer Motion拒绝反馈",
+    "summary": "settle360ms；reject280ms；X[0,-6,4,0]",
+    "usage": "模块网格",
+    "files": [
+      "src/layout/dnd/useBentoDrag.ts"
+    ],
+    "editable": true,
+    "limits": "隔离展示有效落位及0→左→右→0拒绝序列；不代表生产拖拽状态机验收。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M13.json"
+  },
+  {
+    "id": "M14",
+    "name": "边缘自动滚动",
+    "group": "滚动",
+    "trigger": "卡片靠近窗口边缘",
+    "engine": "requestAnimationFrame滚动",
+    "summary": "边缘80px；最高12px/帧；速度依指针位置",
+    "usage": "网格容器",
+    "files": [
+      "src/layout/dnd/useBentoDrag.ts"
+    ],
+    "editable": true,
+    "limits": "复用edgeScrollSpeed，只滚预览容器；依刷新率运行，不是可倒放的录制轨迹。",
+    "device": "不同刷新率与鼠标/触屏",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M14.json"
+  },
+  {
+    "id": "M15",
+    "name": "个人首页模块排序",
+    "group": "拖拽",
+    "trigger": "个人首页排序",
+    "engine": "原生拖放＋layout position",
+    "summary": "shift320ms；原生拖放影像由浏览器管理",
+    "usage": "首页模块",
+    "files": [
+      "src/App.tsx"
+    ],
+    "editable": false,
+    "limits": "原生拖放影像控制受限，保留现有实现",
+    "device": "真实拖放或WebGL环境",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M15.json"
+  },
+  {
+    "id": "M16",
+    "name": "点击悬停与焦点反馈",
+    "group": "点击反馈",
+    "trigger": "悬停/按下/聚焦",
+    "engine": "CSS transition",
+    "summary": "press200ms；hover280ms；按下Y1px/scale.985；卡片悬停Y-2px",
+    "usage": "全局控件，也用于设计台",
+    "files": [
+      "src/visual.css"
+    ],
+    "editable": true,
+    "limits": "隔离控件的颜色、位移、缩放与焦点边框；不替换全局CSS伪状态。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M16.json"
+  },
+  {
+    "id": "M17",
+    "name": "菜单与悬停预览",
+    "group": "浮层",
+    "trigger": "打开菜单/悬停内容",
+    "engine": "CSS keyframes gentle-menu",
+    "summary": "300ms；Y7→0；透明0→1",
+    "usage": "模块菜单与内容peek",
+    "files": [
+      "src/visual.css"
+    ],
+    "editable": true,
+    "limits": "按gentle-menu原进入曲线采样；原CSS没有独立退出动画，关闭即时隐藏。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M17.json"
+  },
+  {
+    "id": "M18",
+    "name": "消息提示与投放托盘",
+    "group": "消息反馈",
+    "trigger": "消息出现/投放托盘出现",
+    "engine": "CSS keyframes gentle-toast/gentle-dock",
+    "summary": "消息380ms Y14；托盘420ms Y12；托盘X固定-50%",
+    "usage": "消息及多AI投放",
+    "files": [
+      "src/visual.css"
+    ],
+    "editable": true,
+    "limits": "两种效果分别保留；托盘保留-50%居中定位，不触发AI或文件操作。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M18.json"
+  },
+  {
+    "id": "M19",
+    "name": "勾选与主题过渡",
+    "group": "主题反馈",
+    "trigger": "切换主题/勾选",
+    "engine": "CSS颜色与伪元素transition",
+    "summary": "背景420ms；颜色280ms；对勾透明/scale .7→1",
+    "usage": "设置与复选框",
+    "files": [
+      "src/visual.css"
+    ],
+    "editable": true,
+    "limits": "仅局部预览主题，不修改系统设置或正式项目主题。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M19.json"
+  },
+  {
+    "id": "M20",
+    "name": "陪伴球呼吸与眨眼",
+    "group": "待机",
+    "trigger": "球体闲置",
+    "engine": "CSS循环keyframes",
+    "summary": "呼吸4s；眨眼6s；具体形变见源码，不转换为单次方案",
+    "usage": "个人与AI陪伴球",
+    "files": [
+      "src/style.css"
+    ],
+    "editable": true,
+    "limits": "两个独立循环，观察窗口覆盖两个最长周期；暂停/步进只是确定性采样，不修改陪伴球。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M20.json"
+  },
+  {
+    "id": "M21",
+    "name": "记忆空间布局变换",
+    "group": "三维",
+    "trigger": "切换记忆树/球/宇宙",
+    "engine": "Three.js坐标插值",
+    "summary": "850ms；三次缓入缓出；三维坐标由图数据生成",
+    "usage": "记忆空间三投影",
+    "files": [
+      "src/memory/MemoryScene.ts"
+    ],
+    "editable": false,
+    "limits": "Three.js三维坐标插值，不属于通用2D调节",
+    "device": "真实拖放或WebGL环境",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M21.json"
+  },
+  {
+    "id": "M22",
+    "name": "记忆空间相机运动",
+    "group": "三维",
+    "trigger": "旋转/缩放/复位",
+    "engine": "OrbitControls＋JS lerp",
+    "summary": "dt<=.05；复位指数因子6；autoRotateSpeed .2",
+    "usage": "记忆空间相机",
+    "files": [
+      "src/memory/MemoryScene.ts"
+    ],
+    "editable": false,
+    "limits": "OrbitControls相机交互，保留原生实现",
+    "device": "真实拖放或WebGL环境",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M22.json"
+  },
+  {
+    "id": "M23",
+    "name": "记忆显示选项浮层",
+    "group": "浮层",
+    "trigger": "打开记忆显示选项",
+    "engine": "CSS keyframes memory-menu-in",
+    "summary": "300ms；Y6→0；scale.98→1；透明0→1",
+    "usage": "记忆空间显示菜单",
+    "files": [
+      "src/memory/memory.css"
+    ],
+    "editable": true,
+    "limits": "保留memory-menu-in进入效果；不连接Three.js或真实菜单设置。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "原生实现见源码",
+    "parameters": "parameters/M23.json"
+  },
+  {
+    "id": "M24",
+    "name": "设计台曲线选择反馈",
+    "group": "控件反馈",
+    "trigger": "选择曲线卡片/拖动控制点",
+    "engine": "CSS transition＋指针控制SVG",
+    "summary": "250ms ease-in-out；背景/边框/阴影；控制点X0～1/Y-2～2",
+    "usage": "所有G2D曲线卡片",
+    "files": [
+      "src/motion-lab/editorUX2.css"
+    ],
+    "editable": true,
+    "limits": "卡片反馈与SVG控制点本身分开；控制点是指针坐标，不把它当成轨迹播放器。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "设计台专用",
+    "parameters": "parameters/M24.json"
+  },
+  {
+    "id": "M25",
+    "name": "设计台M03手机外壳切换",
+    "group": "抽屉",
+    "trigger": "M03体验中的手机导航开关",
+    "engine": "CSS transform",
+    "summary": "500ms；240px固定外壳；非生产抽屉",
+    "usage": "M03候选体验",
+    "files": [
+      "src/motion-lab/m03.css"
+    ],
+    "editable": true,
+    "limits": "左侧外壳的隔离模拟；不复用或更改M04右侧合同。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "设计台专用",
+    "parameters": "parameters/M25.json"
+  },
+  {
+    "id": "M26",
+    "name": "设计台二维参考图形",
+    "group": "二维预览",
+    "trigger": "播放/暂停/逐帧/交错",
+    "engine": "G2D compile2D＋观察时钟",
+    "summary": "位移、缩放、旋转、透明度、延迟、缓动/弹簧；默认值来自default2D，不对应生产控件",
+    "usage": "外部参考与二维实验",
+    "files": [
+      "src/motion-lab/Motion2DPreview.tsx"
+    ],
+    "editable": true,
+    "limits": "仅二维实验图形，真实组件层不可用。",
+    "device": "浏览器与目标产品实际布局",
+    "scope": "设计台专用",
+    "parameters": "parameters/M26.json"
+  }
+]

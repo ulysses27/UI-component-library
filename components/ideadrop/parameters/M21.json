@@ -1,0 +1,17 @@
+{
+  "id": "M21",
+  "name": "记忆空间布局变换",
+  "group": "三维",
+  "trigger": "切换记忆树/球/宇宙",
+  "engine": "Three.js坐标插值",
+  "summary": "850ms；三次缓入缓出；三维坐标由图数据生成",
+  "usage": "记忆空间三投影",
+  "files": [
+    "src/memory/MemoryScene.ts"
+  ],
+  "editable": false,
+  "limits": "Three.js三维坐标插值，不属于通用2D调节",
+  "device": "真实拖放或WebGL环境",
+  "scope": "原生实现见源码",
+  "historicalComparisons": []
+}

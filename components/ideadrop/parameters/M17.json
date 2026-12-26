@@ -1,0 +1,82 @@
+{
+  "id": "M17",
+  "name": "菜单与悬停预览",
+  "group": "浮层",
+  "trigger": "打开菜单/悬停内容",
+  "engine": "CSS keyframes gentle-menu",
+  "summary": "300ms；Y7→0；透明0→1",
+  "usage": "模块菜单与内容peek",
+  "files": [
+    "src/visual.css"
+  ],
+  "editable": true,
+  "limits": "按gentle-menu原进入曲线采样；原CSS没有独立退出动画，关闭即时隐藏。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M17",
+    "family": "overlay",
+    "name": "菜单与悬停内容",
+    "trigger": "打开 / 关闭",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 300,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "distance",
+        "label": "轻移距离",
+        "initial": 7,
+        "min": -300,
+        "max": 300,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "按gentle-menu原进入曲线采样；原CSS没有独立退出动画，关闭即时隐藏。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M17",
+        "values": {
+          "durationMs": 300,
+          "distance": 7
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M17",
+        "values": {
+          "durationMs": 240,
+          "distance": 7
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M17",
+        "values": {
+          "durationMs": 360,
+          "distance": 7
+        }
+      }
+    }
+  ]
+}

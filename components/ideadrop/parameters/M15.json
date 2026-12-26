@@ -1,0 +1,17 @@
+{
+  "id": "M15",
+  "name": "个人首页模块排序",
+  "group": "拖拽",
+  "trigger": "个人首页排序",
+  "engine": "原生拖放＋layout position",
+  "summary": "shift320ms；原生拖放影像由浏览器管理",
+  "usage": "首页模块",
+  "files": [
+    "src/App.tsx"
+  ],
+  "editable": false,
+  "limits": "原生拖放影像控制受限，保留现有实现",
+  "device": "真实拖放或WebGL环境",
+  "scope": "原生实现见源码",
+  "historicalComparisons": []
+}

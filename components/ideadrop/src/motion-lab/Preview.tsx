@@ -1,0 +1,9 @@
+import {Home,CheckCheck,Lightbulb,Folder,Settings,Paperclip,CalendarDays,Orbit,Trophy} from 'lucide-react';
+import type {MotionValue} from 'framer-motion';
+import SidebarItem from '../sidebar/SidebarItem';
+import {SidebarMotionPreview,SidebarSelection} from '../motion/SidebarSelection';
+import {sidebarSpring} from '../motion/sidebarSpring';
+export const entries=[['home','工作台',Home],['tasks','待办',CheckCheck],['ideas','想法与笔记',Lightbulb],['projects','项目',Folder],['files','素材收件箱',Paperclip],['calendar','日历与时间线',CalendarDays],['memory','记忆空间',Orbit],['achievements','成就',Trophy],['settings','设置',Settings]] as const;
+export function Preview({lane,mode,target,offset,onNavigate}:{lane:string,mode:number,target:number,offset:MotionValue<number>,onNavigate:(target:number)=>void}){
+ return <div className="lab-stage" data-lane={lane} data-preview={mode}><SidebarMotionPreview value={sidebarSpring} offset={offset}><nav aria-label={lane+'预览导航'} className={'lab-navigation modular-sidebar '+(mode===0?'is-proxy':'')}><div className="lab-sidebar-group">我的工作台</div><div className="sidebar-items">{entries.map(([id,label,Icon],index)=>mode===2?<SidebarItem key={id} id={id} label={label} Icon={Icon} active={target===index} collapsed={false} onClick={()=>onNavigate(index)} space={'lab-'+lane} reduced={true}/>:<div key={id} className="sidebar-item-wrap"><button className={'sidebar-item '+(target===index?'active':'')} aria-label={label} aria-current={target===index?'page':undefined} onClick={()=>onNavigate(index)}>{target===index&&<SidebarSelection space={'lab-'+lane} reduced={false}/>}<span className="lab-simple-label">{mode===0?<span className="lab-dot"/>:label}</span></button></div>)}</div></nav></SidebarMotionPreview><div className="lab-stage-caption"><span>目标页面：{entries[target][1]}</span><small>选中块复用真实组件 · 同引擎时钟观察</small></div></div>;
+}

@@ -1,0 +1,138 @@
+{
+  "id": "M24",
+  "name": "设计台曲线选择反馈",
+  "group": "控件反馈",
+  "trigger": "选择曲线卡片/拖动控制点",
+  "engine": "CSS transition＋指针控制SVG",
+  "summary": "250ms ease-in-out；背景/边框/阴影；控制点X0～1/Y-2～2",
+  "usage": "所有G2D曲线卡片",
+  "files": [
+    "src/motion-lab/editorUX2.css"
+  ],
+  "editable": true,
+  "limits": "卡片反馈与SVG控制点本身分开；控制点是指针坐标，不把它当成轨迹播放器。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "设计台专用",
+  "labAdapter": {
+    "id": "M24",
+    "family": "feedback",
+    "name": "曲线卡片交互反馈",
+    "trigger": "选择 / 拖控制点",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 250,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "baseColor",
+        "label": "普通背景",
+        "initial": "#ffffff",
+        "min": 0,
+        "max": 0,
+        "unit": "色值",
+        "step": 1,
+        "type": "color",
+        "advanced": true
+      },
+      {
+        "key": "selectedColor",
+        "label": "选中背景",
+        "initial": "#f0f6ff",
+        "min": 0,
+        "max": 0,
+        "unit": "色值",
+        "step": 1,
+        "type": "color",
+        "advanced": true
+      },
+      {
+        "key": "borderColor",
+        "label": "选中边框",
+        "initial": "#83a7e7",
+        "min": 0,
+        "max": 0,
+        "unit": "色值",
+        "step": 1,
+        "type": "color",
+        "advanced": true
+      },
+      {
+        "key": "pointX",
+        "label": "控制点横坐标",
+        "initial": 0.45,
+        "min": 0,
+        "max": 1,
+        "unit": "归一化",
+        "advanced": true,
+        "step": 0.01,
+        "type": "number"
+      },
+      {
+        "key": "pointY",
+        "label": "控制点纵坐标",
+        "initial": 0,
+        "min": -2,
+        "max": 2,
+        "unit": "归一化",
+        "advanced": true,
+        "step": 0.01,
+        "type": "number"
+      }
+    ],
+    "limit": "卡片反馈与SVG控制点本身分开；控制点是指针坐标，不把它当成轨迹播放器。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M24",
+        "values": {
+          "durationMs": 250,
+          "baseColor": "#ffffff",
+          "selectedColor": "#f0f6ff",
+          "borderColor": "#83a7e7",
+          "pointX": 0.45,
+          "pointY": 0
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M24",
+        "values": {
+          "durationMs": 200,
+          "baseColor": "#ffffff",
+          "selectedColor": "#f0f6ff",
+          "borderColor": "#83a7e7",
+          "pointX": 0.45,
+          "pointY": 0
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M24",
+        "values": {
+          "durationMs": 300,
+          "baseColor": "#ffffff",
+          "selectedColor": "#f0f6ff",
+          "borderColor": "#83a7e7",
+          "pointX": 0.45,
+          "pointY": 0
+        }
+      }
+    }
+  ]
+}

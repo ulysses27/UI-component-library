@@ -1,0 +1,82 @@
+{
+  "id": "M14",
+  "name": "边缘自动滚动",
+  "group": "滚动",
+  "trigger": "卡片靠近窗口边缘",
+  "engine": "requestAnimationFrame滚动",
+  "summary": "边缘80px；最高12px/帧；速度依指针位置",
+  "usage": "网格容器",
+  "files": [
+    "src/layout/dnd/useBentoDrag.ts"
+  ],
+  "editable": true,
+  "limits": "复用edgeScrollSpeed，只滚预览容器；依刷新率运行，不是可倒放的录制轨迹。",
+  "device": "不同刷新率与鼠标/触屏",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M14",
+    "family": "edge",
+    "name": "边缘自动滚动",
+    "trigger": "指针靠近容器边缘",
+    "fields": [
+      {
+        "key": "edge",
+        "label": "边缘感应区",
+        "initial": 80,
+        "min": 20,
+        "max": 120,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "maxPerFrame",
+        "label": "每帧最高速度",
+        "initial": 12,
+        "min": 1,
+        "max": 24,
+        "unit": "px/帧",
+        "advanced": false,
+        "step": 0.5,
+        "type": "number"
+      }
+    ],
+    "limit": "复用edgeScrollSpeed，只滚预览容器；依刷新率运行，不是可倒放的录制轨迹。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M14",
+        "values": {
+          "edge": 80,
+          "maxPerFrame": 12
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M14",
+        "values": {
+          "edge": 80,
+          "maxPerFrame": 16
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M14",
+        "values": {
+          "edge": 80,
+          "maxPerFrame": 8
+        }
+      }
+    }
+  ]
+}

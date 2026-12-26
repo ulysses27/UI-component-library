@@ -1,0 +1,110 @@
+{
+  "id": "M13",
+  "name": "落位与无效归位",
+  "group": "拖拽",
+  "trigger": "松手/无效落点",
+  "engine": "JS归位＋Framer Motion拒绝反馈",
+  "summary": "settle360ms；reject280ms；X[0,-6,4,0]",
+  "usage": "模块网格",
+  "files": [
+    "src/layout/dnd/useBentoDrag.ts"
+  ],
+  "editable": true,
+  "limits": "隔离展示有效落位及0→左→右→0拒绝序列；不代表生产拖拽状态机验收。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M13",
+    "family": "grid",
+    "name": "落位与拒绝归位",
+    "trigger": "有效 / 无效落点",
+    "fields": [
+      {
+        "key": "settleMs",
+        "label": "落位时长",
+        "initial": 360,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "rejectMs",
+        "label": "拒绝反馈时长",
+        "initial": 280,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "shakeLeft",
+        "label": "拒绝左移",
+        "initial": -6,
+        "min": -20,
+        "max": 0,
+        "unit": "px",
+        "advanced": true,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "shakeRight",
+        "label": "拒绝右移",
+        "initial": 4,
+        "min": 0,
+        "max": 20,
+        "unit": "px",
+        "advanced": true,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "隔离展示有效落位及0→左→右→0拒绝序列；不代表生产拖拽状态机验收。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M13",
+        "values": {
+          "settleMs": 360,
+          "rejectMs": 280,
+          "shakeLeft": -6,
+          "shakeRight": 4
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M13",
+        "values": {
+          "settleMs": 288,
+          "rejectMs": 224,
+          "shakeLeft": -6,
+          "shakeRight": 4
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M13",
+        "values": {
+          "settleMs": 432,
+          "rejectMs": 336,
+          "shakeLeft": -6,
+          "shakeRight": 4
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "id": "M03",
+  "name": "侧栏标签与提示",
+  "group": "侧边栏",
+  "trigger": "折叠/展开/悬停/焦点",
+  "engine": "Framer Motion＋Tooltip事件",
+  "summary": "标签X -8↔0；480ms；展开延迟80ms；Tooltip260ms后出现",
+  "usage": "桌面导航项",
+  "files": [
+    "src/sidebar/SidebarItem.tsx",
+    "src/motion-lab/Motion2DPreview.tsx",
+    "src/motion/m03Production.ts"
+  ],
+  "editable": true,
+  "limits": "编辑器只保存标签参数；Tooltip仍是原生产行为，候选提示外壳的退出设置不属于标签合同。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "正式参数见 production",
+  "production": {
+    "expand": {
+      "animate": {
+        "opacity": 1,
+        "x": 0
+      },
+      "transition": {
+        "duration": 0.48,
+        "delay": 0.08,
+        "ease": [
+          0.45,
+          0,
+          0.2,
+          1
+        ]
+      }
+    },
+    "collapse": {
+      "animate": {
+        "opacity": 0,
+        "x": -8
+      },
+      "transition": {
+        "duration": 0.48,
+        "delay": 0,
+        "ease": [
+          0.45,
+          0,
+          0.2,
+          1
+        ]
+      }
+    }
+  },
+  "designCandidates": [
+    {
+      "id": "A",
+      "name": "[M03-A] 轻柔跟随",
+      "description": "文字轻移8px，稍候侧栏让出空间后出现；无回弹。",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -8,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 480,
+          "delayMs": 80,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.45,
+              0,
+              0.2,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "[M03-B] 错峰浮现",
+      "description": "轻移10px并上浮3px，三行相隔35ms，节奏更舒展。",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -10,
+          "y": 3,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 620,
+          "delayMs": 110,
+          "ease": {
+            "type": "named",
+            "name": "easeInOut"
+          }
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 35,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "id": "C",
+      "name": "[M03-C] 克制弹性",
+      "description": "轻移6px，以真实弹簧缓缓落定，回弹受到抑制。",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -6,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "spring",
+          "stiffness": 180,
+          "damping": 28,
+          "mass": 1,
+          "restProgress": 0.001,
+          "restSpeed": 0.01,
+          "delayMs": 60
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 20,
+          "order": "forward"
+        }
+      }
+    }
+  ],
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -8,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 480,
+          "delayMs": 80,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.45,
+              0,
+              0.2,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -8,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 384,
+          "delayMs": 80,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.45,
+              0,
+              0.2,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": -8,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 576,
+          "delayMs": 80,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.45,
+              0,
+              0.2,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 3,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    }
+  ]
+}

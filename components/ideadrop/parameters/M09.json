@@ -1,0 +1,138 @@
+{
+  "id": "M09",
+  "name": "保存加载与成功反馈",
+  "group": "点击反馈",
+  "trigger": "保存开始/结束",
+  "engine": "CSS尺寸＋旋转＋SVG描边",
+  "summary": "宽150→44px；save420ms；旋转900ms循环；描边30→0",
+  "usage": "保存按钮",
+  "files": [
+    "src/style.css"
+  ],
+  "editable": true,
+  "limits": "等待为隔离模拟，不执行保存业务；播放到完成，加载阶段保留独立循环。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M09",
+    "family": "save",
+    "name": "保存三态",
+    "trigger": "保存 / 模拟完成",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 420,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "idleWidth",
+        "label": "文字按钮宽度",
+        "initial": 150,
+        "min": 90,
+        "max": 240,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "busyWidth",
+        "label": "加载按钮宽度",
+        "initial": 44,
+        "min": 32,
+        "max": 64,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "spinMs",
+        "label": "转一圈用时",
+        "initial": 900,
+        "min": 300,
+        "max": 2400,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "loadingMs",
+        "label": "模拟等待",
+        "initial": 1200,
+        "min": 500,
+        "max": 5000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "dashLength",
+        "label": "对勾描边长度",
+        "initial": 30,
+        "min": 20,
+        "max": 50,
+        "unit": "SVG单位",
+        "advanced": true,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "等待为隔离模拟，不执行保存业务；播放到完成，加载阶段保留独立循环。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M09",
+        "values": {
+          "durationMs": 420,
+          "idleWidth": 150,
+          "busyWidth": 44,
+          "spinMs": 900,
+          "loadingMs": 1200,
+          "dashLength": 30
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M09",
+        "values": {
+          "durationMs": 336,
+          "idleWidth": 150,
+          "busyWidth": 44,
+          "spinMs": 720,
+          "loadingMs": 960,
+          "dashLength": 30
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M09",
+        "values": {
+          "durationMs": 504,
+          "idleWidth": 150,
+          "busyWidth": 44,
+          "spinMs": 1080,
+          "loadingMs": 1440,
+          "dashLength": 30
+        }
+      }
+    }
+  ]
+}

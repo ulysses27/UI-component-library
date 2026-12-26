@@ -1,0 +1,96 @@
+{
+  "id": "M20",
+  "name": "陪伴球呼吸与眨眼",
+  "group": "待机",
+  "trigger": "球体闲置",
+  "engine": "CSS循环keyframes",
+  "summary": "呼吸4s；眨眼6s；具体形变见源码，不转换为单次方案",
+  "usage": "个人与AI陪伴球",
+  "files": [
+    "src/style.css"
+  ],
+  "editable": true,
+  "limits": "两个独立循环，观察窗口覆盖两个最长周期；暂停/步进只是确定性采样，不修改陪伴球。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M20",
+    "family": "loop",
+    "name": "陪伴球呼吸与眨眼",
+    "trigger": "待机循环",
+    "fields": [
+      {
+        "key": "breatheMs",
+        "label": "呼吸周期",
+        "initial": 4000,
+        "min": 1500,
+        "max": 8000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "blinkMs",
+        "label": "眨眼周期",
+        "initial": 6000,
+        "min": 2000,
+        "max": 12000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "rise",
+        "label": "呼吸上浮",
+        "initial": 4,
+        "min": 0,
+        "max": 20,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "两个独立循环，观察窗口覆盖两个最长周期；暂停/步进只是确定性采样，不修改陪伴球。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M20",
+        "values": {
+          "breatheMs": 4000,
+          "blinkMs": 6000,
+          "rise": 4
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M20",
+        "values": {
+          "breatheMs": 3200,
+          "blinkMs": 4800,
+          "rise": 4
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M20",
+        "values": {
+          "breatheMs": 4800,
+          "blinkMs": 7200,
+          "rise": 4
+        }
+      }
+    }
+  ]
+}

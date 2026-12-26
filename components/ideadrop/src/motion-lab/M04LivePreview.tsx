@@ -1,0 +1,8 @@
+import {useEffect,useRef} from 'react';import {M04Preview} from './M04Preview';import type {useM04Playback} from './useM04Playback';import type {Frame2D} from './motion2D';
+const transform=(f:Frame2D)=>`translate3d(${f.x}px, ${f.y}px, 0) scale(${f.scale}) rotate(${f.rotate}deg)`;
+export function M04LivePreview({playback,lane,layer}:{playback:ReturnType<typeof useM04Playback>,lane:'A'|'B',layer:number}){const host=useRef<HTMLDivElement>(null),r=playback.lanes[lane];
+ useEffect(()=>{const root=host.current!,panel=root.querySelector<HTMLElement>('.m04-drawer')!,mask=root.querySelector<HTMLElement>('.m04-scrim')!,groups=[...root.querySelectorAll<HTMLElement>('.m04-group')],stage=root.querySelector<HTMLElement>('[data-frame]')!,label=root.querySelector('output')!;let height='',lastLabel=-Infinity;
+ const draw=()=>{const run=playback.lanes[lane],f=run.run.at(run.time);panel.style.transform=transform(f.panel);panel.style.opacity=String(f.panel.opacity);const next=f.height+'px';if(height!==next){panel.style.height=next;height=next;}mask.style.opacity=String(f.scrim);groups.forEach((el,i)=>{el.style.transform=transform(f.groups[i]);el.style.opacity=String(f.groups[i].opacity);});stage.dataset.frame=JSON.stringify(f);if(!run.active||run.time<lastLabel||run.time-lastLabel>=100){label.textContent=run.time.toFixed(1)+' / '+run.run.duration+'ms';lastLabel=run.time;}};draw();return playback.subscribe(draw);
+ },[playback,layer,lane]);
+ return <div ref={host}><output>{r.time.toFixed(1)} / {r.run.duration}ms</output><M04Preview lane={lane} frame={r.run.at(r.time)} layer={layer} open={r.open} onDismiss={()=>playback.play(false,[lane])}/></div>;
+}

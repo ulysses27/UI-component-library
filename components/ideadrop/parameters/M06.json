@@ -1,0 +1,197 @@
+{
+  "id": "M06",
+  "name": "页面进入与退出",
+  "group": "页面过渡",
+  "trigger": "页面导航",
+  "engine": "共享G2D采样＋PageSurface",
+  "summary": "340ms；Y10→0；透明0→1；无回弹",
+  "usage": "所有业务页面",
+  "files": [
+    "src/motion/usePageMotion.ts",
+    "src/motion-lab/Motion2DPreview.tsx",
+    "src/motion/m06Production.ts"
+  ],
+  "editable": true,
+  "limits": "真实层复用PageSurface与隔离内容；完整业务页面、路由中断仍需生产验证。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "正式参数见 production",
+  "production": {
+    "kind": "2d",
+    "from": {
+      "x": 0,
+      "y": 10,
+      "scale": 1,
+      "rotate": 0,
+      "opacity": 0,
+      "borderRadius": 0,
+      "blur": 0,
+      "shadow": 0
+    },
+    "to": {
+      "x": 0,
+      "y": 0,
+      "scale": 1,
+      "rotate": 0,
+      "opacity": 1,
+      "borderRadius": 0,
+      "blur": 0,
+      "shadow": 0
+    },
+    "transition": {
+      "mode": "tween",
+      "durationMs": 340,
+      "delayMs": 0,
+      "ease": {
+        "type": "bezier",
+        "points": [
+          0.32,
+          0,
+          0.18,
+          1
+        ]
+      }
+    },
+    "stagger": {
+      "count": 1,
+      "eachMs": 0,
+      "order": "forward"
+    }
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 10,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 340,
+          "delayMs": 0,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.32,
+              0,
+              0.18,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 10,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 272,
+          "delayMs": 0,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.32,
+              0,
+              0.18,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 10,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 408,
+          "delayMs": 0,
+          "ease": {
+            "type": "bezier",
+            "points": [
+              0.32,
+              0,
+              0.18,
+              1
+            ]
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 0,
+          "order": "forward"
+        }
+      }
+    }
+  ]
+}

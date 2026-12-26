@@ -1,0 +1,110 @@
+{
+  "id": "M18",
+  "name": "消息提示与投放托盘",
+  "group": "消息反馈",
+  "trigger": "消息出现/投放托盘出现",
+  "engine": "CSS keyframes gentle-toast/gentle-dock",
+  "summary": "消息380ms Y14；托盘420ms Y12；托盘X固定-50%",
+  "usage": "消息及多AI投放",
+  "files": [
+    "src/visual.css"
+  ],
+  "editable": true,
+  "limits": "两种效果分别保留；托盘保留-50%居中定位，不触发AI或文件操作。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M18",
+    "family": "overlay",
+    "name": "消息与投放托盘",
+    "trigger": "消息 / 托盘",
+    "fields": [
+      {
+        "key": "toastMs",
+        "label": "消息进入",
+        "initial": 380,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "dockMs",
+        "label": "托盘进入",
+        "initial": 420,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "toastY",
+        "label": "消息位移",
+        "initial": 14,
+        "min": 0,
+        "max": 60,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "dockY",
+        "label": "托盘位移",
+        "initial": 12,
+        "min": 0,
+        "max": 60,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "两种效果分别保留；托盘保留-50%居中定位，不触发AI或文件操作。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M18",
+        "values": {
+          "toastMs": 380,
+          "dockMs": 420,
+          "toastY": 14,
+          "dockY": 12
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M18",
+        "values": {
+          "toastMs": 304,
+          "dockMs": 336,
+          "toastY": 14,
+          "dockY": 12
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M18",
+        "values": {
+          "toastMs": 456,
+          "dockMs": 504,
+          "toastY": 14,
+          "dockY": 12
+        }
+      }
+    }
+  ]
+}

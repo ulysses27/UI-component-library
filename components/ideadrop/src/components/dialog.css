@@ -1,0 +1,12 @@
+.overlay.morph-overlay{background:transparent;backdrop-filter:none}
+.dialog-scrim{position:fixed;inset:0;background:#17181b55;backdrop-filter:blur(5px);pointer-events:none}
+.morph-surface{position:fixed;z-index:1;pointer-events:none;border:1px solid #ffffff18;box-shadow:0 22px 70px #00000020;overflow:hidden;contain:layout paint;will-change:left,top,width,height,border-radius}
+.morph-trigger-copy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;white-space:nowrap;color:inherit}
+.app .modal.has-morph,.app.theme-dark .modal.has-morph{position:relative;z-index:2;background:transparent;box-shadow:none;border-color:transparent;transition:none}
+.morph-content{width:100%;min-width:0}.morph-content .close{z-index:3}
+.modal{overscroll-behavior:contain}
+.app.reduced .morph-surface{will-change:auto}
+
+.app .bento-card.is-settling{z-index:30;box-shadow:var(--module-lift);pointer-events:none}
+
+.form-save-error{font-size:12px;line-height:1.7;color:#a64937;background:#fff2ed;padding:10px 12px;border-radius:10px;margin:8px 0 16px}.theme-dark .form-save-error{color:#f3b8a9;background:#422e2c}

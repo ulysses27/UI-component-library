@@ -1,0 +1,110 @@
+{
+  "id": "M08",
+  "name": "添加按钮形变为面板",
+  "group": "按钮形变",
+  "trigger": "添加类按钮打开/关闭",
+  "engine": "Framer Motion几何形变",
+  "summary": "540ms；按钮实测矩形→面板；圆角24；内容280/140ms",
+  "usage": "添加表单",
+  "files": [
+    "src/components/DialogSurface.tsx"
+  ],
+  "editable": true,
+  "limits": "预览根据真实按钮与预览面板实测矩形插值；不操作生产DialogSurface、焦点或原表单。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M08",
+    "family": "morph",
+    "name": "按钮展开成面板",
+    "trigger": "展开 / 收回",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 540,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "radius",
+        "label": "面板圆角",
+        "initial": 24,
+        "min": 0,
+        "max": 48,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "contentInMs",
+        "label": "内容进入",
+        "initial": 280,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "contentOutMs",
+        "label": "内容退出",
+        "initial": 140,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "预览根据真实按钮与预览面板实测矩形插值；不操作生产DialogSurface、焦点或原表单。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M08",
+        "values": {
+          "durationMs": 540,
+          "radius": 24,
+          "contentInMs": 280,
+          "contentOutMs": 140
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M08",
+        "values": {
+          "durationMs": 432,
+          "radius": 24,
+          "contentInMs": 224,
+          "contentOutMs": 112
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M08",
+        "values": {
+          "durationMs": 648,
+          "radius": 24,
+          "contentInMs": 336,
+          "contentOutMs": 168
+        }
+      }
+    }
+  ]
+}

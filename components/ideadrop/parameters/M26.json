@@ -1,0 +1,138 @@
+{
+  "id": "M26",
+  "name": "设计台二维参考图形",
+  "group": "二维预览",
+  "trigger": "播放/暂停/逐帧/交错",
+  "engine": "G2D compile2D＋观察时钟",
+  "summary": "位移、缩放、旋转、透明度、延迟、缓动/弹簧；默认值来自default2D，不对应生产控件",
+  "usage": "外部参考与二维实验",
+  "files": [
+    "src/motion-lab/Motion2DPreview.tsx"
+  ],
+  "editable": true,
+  "limits": "仅二维实验图形，真实组件层不可用。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "设计台专用",
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 24,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 8
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 600,
+          "delayMs": 0,
+          "ease": {
+            "type": "named",
+            "name": "easeInOut"
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 80,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 24,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 8
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 480,
+          "delayMs": 0,
+          "ease": {
+            "type": "named",
+            "name": "easeInOut"
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 64,
+          "order": "forward"
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "2d",
+        "from": {
+          "x": 0,
+          "y": 24,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 0,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "rotate": 0,
+          "opacity": 1,
+          "borderRadius": 16,
+          "blur": 0,
+          "shadow": 8
+        },
+        "transition": {
+          "mode": "tween",
+          "durationMs": 720,
+          "delayMs": 0,
+          "ease": {
+            "type": "named",
+            "name": "easeInOut"
+          }
+        },
+        "stagger": {
+          "count": 1,
+          "eachMs": 96,
+          "order": "forward"
+        }
+      }
+    }
+  ]
+}

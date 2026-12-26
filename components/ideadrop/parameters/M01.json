@@ -1,0 +1,50 @@
+{
+  "id": "M01",
+  "name": "侧栏选中块滑动",
+  "group": "侧边栏",
+  "trigger": "选择导航",
+  "engine": "Framer Motion layoutId",
+  "summary": "470ms，无回弹，沿用共享布局选中块",
+  "usage": "所有导航",
+  "files": [
+    "src/sidebar/SidebarItem.tsx",
+    "src/motion/SidebarSelection.tsx",
+    "src/motion-lab/Preview.tsx",
+    "src/motion/m01Production.ts"
+  ],
+  "editable": true,
+  "limits": "固定几何与0→1000投影观察器，不覆盖生产布局测量、交叉淡化或速度继承。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "正式参数见 production",
+  "production": {
+    "type": "spring",
+    "duration": 0.47,
+    "bounce": 0
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "mode": "duration",
+        "durationMs": 450,
+        "bounce": 0
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "mode": "duration",
+        "durationMs": 360,
+        "bounce": 0
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "mode": "duration",
+        "durationMs": 540,
+        "bounce": 0
+      }
+    }
+  ]
+}

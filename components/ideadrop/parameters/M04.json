@@ -1,0 +1,745 @@
+{
+  "id": "M04",
+  "name": "手机导航抽屉",
+  "group": "抽屉",
+  "trigger": "手机导航打开/关闭",
+  "engine": "生产Framer Motion；候选JS采样",
+  "summary": "生产500ms左侧；右侧候选B主体260/200ms，遮罩180/220ms",
+  "usage": "手机导航",
+  "files": [
+    "src/sidebar/Sidebar.tsx",
+    "src/motion-lab/M04Preview.tsx"
+  ],
+  "editable": true,
+  "limits": "用户选择B迅捷响应；保留R1。右侧外壳与高度为模拟；生产仍是原左侧抽屉。",
+  "device": "用户实际设备复测",
+  "scope": "生产左侧，右侧仅候选",
+  "designCandidates": [
+    {
+      "id": "A",
+      "name": "[M04] A 轻柔滑入",
+      "description": "460ms舒缓滑入，内容分组自然衔接；适合阅读和较多内容。",
+      "parameters": {
+        "kind": "drawer",
+        "side": "right",
+        "enter": {
+          "kind": "2d",
+          "from": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 460,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "exit": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 320,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "scrim": {
+          "opacity": 0.32,
+          "enterMs": 300,
+          "exitMs": 320
+        },
+        "content": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 8,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 240,
+            "delayMs": 70,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 3,
+            "eachMs": 45,
+            "order": "forward"
+          }
+        },
+        "height": {
+          "previewOnly": true,
+          "compact": 320,
+          "expanded": 500,
+          "durationMs": 360
+        }
+      }
+    },
+    {
+      "id": "B",
+      "name": "[M04] B 迅捷响应",
+      "description": "260ms紧凑滑入，内容更早出现；适合高频导航。两套均无夸张回弹。",
+      "parameters": {
+        "kind": "drawer",
+        "side": "right",
+        "enter": {
+          "kind": "2d",
+          "from": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 260,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "exit": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 200,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "scrim": {
+          "opacity": 0.26,
+          "enterMs": 180,
+          "exitMs": 220
+        },
+        "content": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 4,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 180,
+            "delayMs": 20,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 3,
+            "eachMs": 15,
+            "order": "forward"
+          }
+        },
+        "height": {
+          "previewOnly": true,
+          "compact": 320,
+          "expanded": 500,
+          "durationMs": 220
+        }
+      }
+    }
+  ],
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "drawer",
+        "side": "right",
+        "enter": {
+          "kind": "2d",
+          "from": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 260,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "exit": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 200,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "scrim": {
+          "opacity": 0.26,
+          "enterMs": 180,
+          "exitMs": 220
+        },
+        "content": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 4,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 180,
+            "delayMs": 20,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 3,
+            "eachMs": 15,
+            "order": "forward"
+          }
+        },
+        "height": {
+          "previewOnly": true,
+          "compact": 320,
+          "expanded": 500,
+          "durationMs": 220
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "drawer",
+        "side": "right",
+        "enter": {
+          "kind": "2d",
+          "from": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 208,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "exit": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 160,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "scrim": {
+          "opacity": 0.26,
+          "enterMs": 144,
+          "exitMs": 176
+        },
+        "content": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 4,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 144,
+            "delayMs": 20,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 3,
+            "eachMs": 12,
+            "order": "forward"
+          }
+        },
+        "height": {
+          "previewOnly": true,
+          "compact": 320,
+          "expanded": 500,
+          "durationMs": 176
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "drawer",
+        "side": "right",
+        "enter": {
+          "kind": "2d",
+          "from": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 312,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "exit": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 240,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 240,
+            "delayMs": 0,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 1,
+            "eachMs": 0,
+            "order": "forward"
+          }
+        },
+        "scrim": {
+          "opacity": 0.26,
+          "enterMs": 216,
+          "exitMs": 264
+        },
+        "content": {
+          "kind": "2d",
+          "from": {
+            "x": 0,
+            "y": 4,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 0,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "to": {
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotate": 0,
+            "opacity": 1,
+            "borderRadius": 0,
+            "blur": 0,
+            "shadow": 0
+          },
+          "transition": {
+            "mode": "tween",
+            "durationMs": 216,
+            "delayMs": 20,
+            "ease": {
+              "type": "bezier",
+              "points": [
+                0.32,
+                0,
+                0.18,
+                1
+              ]
+            }
+          },
+          "stagger": {
+            "count": 3,
+            "eachMs": 18,
+            "order": "forward"
+          }
+        },
+        "height": {
+          "previewOnly": true,
+          "compact": 320,
+          "expanded": 500,
+          "durationMs": 264
+        }
+      }
+    }
+  ]
+}

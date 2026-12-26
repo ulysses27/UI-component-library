@@ -1,0 +1,96 @@
+{
+  "id": "M25",
+  "name": "设计台M03手机外壳切换",
+  "group": "抽屉",
+  "trigger": "M03体验中的手机导航开关",
+  "engine": "CSS transform",
+  "summary": "500ms；240px固定外壳；非生产抽屉",
+  "usage": "M03候选体验",
+  "files": [
+    "src/motion-lab/m03.css"
+  ],
+  "editable": true,
+  "limits": "左侧外壳的隔离模拟；不复用或更改M04右侧合同。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "设计台专用",
+  "labAdapter": {
+    "id": "M25",
+    "family": "overlay",
+    "name": "M03左侧体验外壳",
+    "trigger": "打开 / 关闭",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 500,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "width",
+        "label": "抽屉宽度",
+        "initial": 240,
+        "min": 160,
+        "max": 320,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "closedX",
+        "label": "关闭位置",
+        "initial": -260,
+        "min": -400,
+        "max": -160,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "左侧外壳的隔离模拟；不复用或更改M04右侧合同。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M25",
+        "values": {
+          "durationMs": 500,
+          "width": 240,
+          "closedX": -260
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M25",
+        "values": {
+          "durationMs": 400,
+          "width": 240,
+          "closedX": -260
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M25",
+        "values": {
+          "durationMs": 600,
+          "width": 240,
+          "closedX": -260
+        }
+      }
+    }
+  ]
+}

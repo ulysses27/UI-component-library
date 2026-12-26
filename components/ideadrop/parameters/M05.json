@@ -1,0 +1,82 @@
+{
+  "id": "M05",
+  "name": "顶部空间选中滑块",
+  "group": "导航",
+  "trigger": "切换个人/AI空间",
+  "engine": "CSS transform",
+  "summary": "480ms；translateX百分比依赖容器，不猜测像素",
+  "usage": "顶部空间切换",
+  "files": [
+    "src/components/SpaceNavigation.tsx"
+  ],
+  "editable": true,
+  "limits": "百分比相对选中块自身宽度；保持两段等宽，不转换成固定像素。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M05",
+    "family": "layout",
+    "name": "顶部选中块",
+    "trigger": "切换选中项",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 480,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "travelPercent",
+        "label": "移动比例",
+        "initial": 100,
+        "min": 0,
+        "max": 100,
+        "unit": "%",
+        "advanced": true,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "百分比相对选中块自身宽度；保持两段等宽，不转换成固定像素。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M05",
+        "values": {
+          "durationMs": 480,
+          "travelPercent": 100
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M05",
+        "values": {
+          "durationMs": 384,
+          "travelPercent": 100
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M05",
+        "values": {
+          "durationMs": 576,
+          "travelPercent": 100
+        }
+      }
+    }
+  ]
+}

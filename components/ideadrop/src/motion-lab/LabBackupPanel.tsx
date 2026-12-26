@@ -1,0 +1,8 @@
+import {useRef,useState} from 'react';
+import {exportLabBackup,verifyLabBackup} from './labBackup';
+import {v2Key} from './repositoryV2';
+export function LabBackupPanel({onVerified,currentRaw}:{onVerified:(raw:string|null)=>void,currentRaw:string|null}){
+ const [notice,setNotice]=useState(''),[verifiedRaw,setVerifiedRaw]=useState<string|null|undefined>(undefined),file=useRef<HTMLInputElement>(null);
+ function download(){try{const b=exportLabBackup(localStorage);verifyLabBackup(JSON.stringify(b));const url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='动效资料库备份-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice('备份已导出。请选择刚下载的文件核验，再准备新适配入口。');}catch(e){setNotice(String(e));}}
+ return <section className="hd-panel" aria-label="工作台整库备份"><h2>资料备份</h2><p>新增设计规则前先导出并核验。包含本浏览器全部工作台存储原文，不含个人工作台业务数据。核验不会写入或恢复资料。</p><button onClick={download}>导出完整工作台备份</button><button onClick={()=>file.current?.click()}>核验已下载备份</button><input hidden ref={file} type="file" accept=".json" aria-label="核验备份文件" onChange={async e=>{const f=e.target.files?.[0];if(!f)return;try{const b=verifyLabBackup(await f.text()),now=exportLabBackup(localStorage);if(JSON.stringify(Object.entries(b.entries).sort())!==JSON.stringify(Object.entries(now.entries).sort()))throw Error('备份与当前资料不同，请重新导出；不会覆盖现有资料');setVerifiedRaw(localStorage.getItem(v2Key));onVerified(localStorage.getItem(v2Key));setNotice('备份文件完整，且与当前资料一致；可以显式准备新适配入口。');}catch(error){setNotice(String(error));}e.target.value='';}}/><p role="status">{verifiedRaw!==undefined&&verifiedRaw!==currentRaw?'此前备份已保留；当前资料已有新增内容，如需再次准备新规则，请重新导出核验。':notice}</p></section>;
+}

@@ -1,0 +1,102 @@
+{
+  "id": "M02",
+  "name": "侧栏展开与收起",
+  "group": "侧边栏",
+  "trigger": "折叠/展开",
+  "engine": "Framer Motion width/layout",
+  "summary": "552ms，64↔240px；顶部导航仍为460ms",
+  "usage": "桌面侧栏",
+  "files": [
+    "src/sidebar/Sidebar.tsx",
+    "src/motion/m02Production.ts"
+  ],
+  "editable": true,
+  "limits": "真实width采样的隔离侧栏；不驱动生产Sidebar、标签或焦点。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "正式参数见 production",
+  "production": {
+    "durationMs": 552,
+    "collapsedWidth": 64,
+    "expandedWidth": 240
+  },
+  "labAdapter": {
+    "id": "M02",
+    "family": "layout",
+    "name": "侧栏宽度",
+    "trigger": "展开 / 收起",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 460,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "collapsedWidth",
+        "label": "收起宽度",
+        "initial": 64,
+        "min": 48,
+        "max": 120,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "expandedWidth",
+        "label": "展开宽度",
+        "initial": 240,
+        "min": 160,
+        "max": 360,
+        "unit": "px",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      }
+    ],
+    "limit": "真实width采样的隔离侧栏；不驱动生产Sidebar、标签或焦点。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M02",
+        "values": {
+          "durationMs": 460,
+          "collapsedWidth": 64,
+          "expandedWidth": 240
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M02",
+        "values": {
+          "durationMs": 368,
+          "collapsedWidth": 64,
+          "expandedWidth": 240
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M02",
+        "values": {
+          "durationMs": 552,
+          "collapsedWidth": 64,
+          "expandedWidth": 240
+        }
+      }
+    }
+  ]
+}

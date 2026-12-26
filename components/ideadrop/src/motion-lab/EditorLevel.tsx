@@ -1,0 +1,2 @@
+import './beginner.css';
+export function EditorLevel({mode,onChange}:{mode:string,onChange:(mode:string)=>void}){return <div className="editor-level"><div role="group" aria-label="参数设置级别"><button type="button" aria-pressed={mode==='basic'} onClick={()=>onChange('basic')}>基础设置</button><button type="button" aria-pressed={mode==='advanced'} onClick={()=>onChange('advanced')}>高级设置</button></div><p>{mode==='basic'?'先调常用设置；需要精细控制时切换到高级设置。':'完整显示此动效支持的参数；未支持的功能不会出现在这里。'}切换只改变显示内容，不会重置参数或播放。</p></div>;}

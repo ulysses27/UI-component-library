@@ -1,0 +1,5 @@
+import {validateV2,type RepositoryV2} from './modelV2.ts';import {createScheme} from './schemeOperations.ts';import {drawerCandidates} from './m04.ts';import {canonical} from './model.ts';
+export function prepareM04(input:RepositoryV2){let d=validateV2(input);const p=d.projects.find(p=>p.id==='project:M04'),id='definition:M04-v1';if(!p)throw Error('请先登记项目动效目录');if(p.definitionId&&p.definitionId!==id)throw Error('M04已有不同规则，不覆盖');if(!d.definitions.some(v=>v.id===id))d.definitions.push({id,motionKind:'M04',contractVersion:1});p.definitionId=id;
+ if(p.catalog)p.catalog={...p.catalog,coverage:'部分集成',limitations:'右侧候选仅在工作台模拟；第三层复用真实SidebarItem子组件，但抽屉外壳/遮罩/高度均模拟。正式生产抽屉未改，未确认或交付。'};
+ for(const c of drawerCandidates()){const old=d.schemes.find(s=>s.owner.kind==='project'&&s.owner.id===p.id&&s.name===c.name);if(old){if(canonical(d.revisions.find(r=>r.schemeId===old.id&&r.sequence===1)?.parameters)!==canonical(c.parameters))throw Error('同名候选已存在且不同，不覆盖');}else d=createScheme(d,{kind:'project',id:p.id},id,c.name,c.parameters,1);}return validateV2(d);
+}

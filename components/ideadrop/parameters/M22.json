@@ -1,0 +1,17 @@
+{
+  "id": "M22",
+  "name": "记忆空间相机运动",
+  "group": "三维",
+  "trigger": "旋转/缩放/复位",
+  "engine": "OrbitControls＋JS lerp",
+  "summary": "dt<=.05；复位指数因子6；autoRotateSpeed .2",
+  "usage": "记忆空间相机",
+  "files": [
+    "src/memory/MemoryScene.ts"
+  ],
+  "editable": false,
+  "limits": "OrbitControls相机交互，保留原生实现",
+  "device": "真实拖放或WebGL环境",
+  "scope": "原生实现见源码",
+  "historicalComparisons": []
+}

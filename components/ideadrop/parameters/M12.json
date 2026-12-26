@@ -1,0 +1,110 @@
+{
+  "id": "M12",
+  "name": "模块占位与淡化",
+  "group": "拖拽",
+  "trigger": "开始拖动/目标经过",
+  "engine": "Framer Motion opacity",
+  "summary": "其他0.55；目标0.25；占位0.6；ghost240ms",
+  "usage": "模块网格",
+  "files": [
+    "src/layout/GridCanvas.tsx"
+  ],
+  "editable": true,
+  "limits": "分别显示卡片、接收目标与占位；接收状态由隔离交互决定。",
+  "device": "浏览器与目标产品实际布局",
+  "scope": "原生实现见源码",
+  "labAdapter": {
+    "id": "M12",
+    "family": "grid",
+    "name": "拖拽分层透明度",
+    "trigger": "拿起 / 经过目标",
+    "fields": [
+      {
+        "key": "durationMs",
+        "label": "变化时长",
+        "initial": 240,
+        "min": 80,
+        "max": 2000,
+        "unit": "ms",
+        "advanced": false,
+        "step": 1,
+        "type": "number"
+      },
+      {
+        "key": "other",
+        "label": "其他卡片",
+        "initial": 0.55,
+        "min": 0,
+        "max": 1,
+        "unit": "透明度",
+        "advanced": true,
+        "step": 0.01,
+        "type": "number"
+      },
+      {
+        "key": "target",
+        "label": "接收目标",
+        "initial": 0.25,
+        "min": 0,
+        "max": 1,
+        "unit": "透明度",
+        "advanced": true,
+        "step": 0.01,
+        "type": "number"
+      },
+      {
+        "key": "ghost",
+        "label": "预留位置",
+        "initial": 0.6,
+        "min": 0,
+        "max": 1,
+        "unit": "透明度",
+        "advanced": true,
+        "step": 0.01,
+        "type": "number"
+      }
+    ],
+    "limit": "分别显示卡片、接收目标与占位；接收状态由隔离交互决定。"
+  },
+  "historicalComparisons": [
+    {
+      "name": "历史基线",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M12",
+        "values": {
+          "durationMs": 240,
+          "other": 0.55,
+          "target": 0.25,
+          "ghost": 0.6
+        }
+      }
+    },
+    {
+      "name": "紧凑对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M12",
+        "values": {
+          "durationMs": 192,
+          "other": 0.55,
+          "target": 0.25,
+          "ghost": 0.6
+        }
+      }
+    },
+    {
+      "name": "舒缓对照",
+      "parameters": {
+        "kind": "native",
+        "adapter": "M12",
+        "values": {
+          "durationMs": 288,
+          "other": 0.55,
+          "target": 0.25,
+          "ghost": 0.6
+        }
+      }
+    }
+  ]
+}

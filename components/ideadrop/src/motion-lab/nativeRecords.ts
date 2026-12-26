@@ -1,0 +1,4 @@
+import {nativeAdapter,defaultNative} from './nativeMotion.ts';
+import {validateV2,type RepositoryV2} from './modelV2.ts';
+import {createScheme} from './schemeOperations.ts';
+export function prepareNative(input:RepositoryV2,adapter:string){const data=validateV2(input),a=nativeAdapter(adapter),project=data.projects.find(p=>p.id==='project:'+adapter);if(!project)throw Error('请先登记真实资产');const id='definition:NATIVE-v1:'+a.id;if(project.definitionId&&project.definitionId!==id)throw Error('已有其他设计规则，不覆盖');if(!data.definitions.some(d=>d.id===id))data.definitions.push({id,motionKind:'NATIVE',contractVersion:1,adapter:a.id});project.definitionId=id;if(data.schemes.some(s=>s.owner.kind==='project'&&s.owner.id===project.id&&s.definitionId===id))return validateV2(data);return createScheme(data,{kind:'project',id:project.id},id,a.name+' · 源码基线候选',defaultNative(a.id),1);}
