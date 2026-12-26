@@ -1,0 +1,31 @@
+:root {
+  /* 玻璃拟态 */
+  --glass-bg-dark: rgba(28, 30, 38, 0.72);
+  --glass-bg-light: rgba(255, 255, 255, 0.55);
+  --glass-blur: 18px;
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --glass-shadow: 0 12px 32px rgba(20, 22, 40, 0.18);
+
+  /* 健身空间浅薰衣草紫主题 */
+  --bg-lavender: #ece9f7;
+  --card-white: #ffffff;
+  --ink-navy: #1d2440;
+  --accent-violet: #5d4bd6;
+  --text-muted: #4d5470;
+
+  /* 圆角与间距 */
+  --radius-card: 24px;
+  --radius-capsule: 999px;
+  --touch-min: 44px;
+
+  /* 动效 */
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-spring: cubic-bezier(0.34, 1.4, 0.4, 1);
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

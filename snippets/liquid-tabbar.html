@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- 液态玻璃底部导航自包含演示：点击滑动、按住拖动、松手吸附。改 .tab 数量即可复用。 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#ece9f7,#dfe8f5);font-family:system-ui}
+.bar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;padding:6px;border-radius:999px;
+ background:rgba(255,255,255,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.5);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 32px rgba(20,22,40,.18);touch-action:none;user-select:none}
+.lens{position:absolute;top:6px;bottom:6px;border-radius:999px;background:rgba(255,255,255,.75);
+ box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(93,75,214,.18);transition:left .24s cubic-bezier(.34,1.4,.4,1),width .24s,transform .18s}
+.bar.drag .lens{transition:none}
+.tab{position:relative;z-index:1;width:76px;height:56px;border:0;background:none;color:#4d5470;font-size:12px;cursor:pointer}
+.tab.on{color:#5d4bd6;font-weight:600}
+@media(prefers-reduced-motion:reduce){.lens{transition:none}}
+</style>
+<nav class="bar" id="bar"><div class="lens" id="lens"></div>
+<button class="tab on">今日</button><button class="tab">饮食</button><button class="tab">身体</button><button class="tab">训练</button></nav>
+<script>
+const bar=document.getElementById('bar'),lens=document.getElementById('lens'),tabs=[...bar.querySelectorAll('.tab')];
+let cur=0,drag=null;
+function place(i,stretch=1){const t=tabs[i];lens.style.left=t.offsetLeft+'px';lens.style.width=t.offsetWidth+'px';
+ lens.style.transform=`scale(${stretch},${drag?1.06:1})`;tabs.forEach((x,j)=>x.classList.toggle('on',j===i));}
+function nearest(x){let best=0,bd=1e9;tabs.forEach((t,i)=>{const c=t.offsetLeft+t.offsetWidth/2,d=Math.abs(c-x);if(d<bd){bd=d;best=i}});return best}
+bar.addEventListener('pointerdown',e=>{bar.setPointerCapture(e.pointerId);drag={x:e.clientX,moved:false};bar.classList.add('drag')});
+bar.addEventListener('pointermove',e=>{if(!drag)return;const r=bar.getBoundingClientRect();let x=e.clientX-r.left;
+ if(Math.abs(e.clientX-drag.x)>4)drag.moved=true;
+ const min=tabs[0].offsetWidth/2,max=r.width-min;x=Math.max(min-(min-x)*.35,Math.min(max+(x-max)*.35,x)); // 两端橡皮筋
+ lens.style.left=(x-tabs[0].offsetWidth/2)+'px';lens.style.width=tabs[0].offsetWidth+'px';
+ lens.style.transform=`scale(${1+Math.min(.25,Math.abs(e.movementX||0)*.01)},1.06)`;});
+bar.addEventListener('pointerup',e=>{if(!drag)return;const r=bar.getBoundingClientRect();
+ cur=nearest(e.clientX-r.left);drag=null;bar.classList.remove('drag');place(cur);});
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{cur=i;place(i)}));
+place(0);
+</script>
